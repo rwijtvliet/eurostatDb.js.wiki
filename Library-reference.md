@@ -1,12 +1,12 @@
 Table of contents:
 
-* [Introduction] (#intro)
-* Methods concerning [dataflows] (#df)
-    - [`.fetchDfs()`](#.fetchdfs): prepares dataflow objects that describe what data are available from eurostat server.
-    - [`.dfNames()`](#.dfnames): dataflow names for which description has been fetched.
-    - [`.df()`](#.df): gets [df object](#obj.df).
-* Methods concerning [data structure definitions] (#dsd)
-    - [`.fetchDsd()`](#.fetchdsd): fetches data structure definition for certain dataflow.
+* Introduction [>>](#intro)
+* Methods concerning dataflows [>>] (#df)
+    - `.fetchDfs()`: prepares dataflow objects that describe what data are available from eurostat server. [>>](#.fetchdfs)
+    - `.dfNames()`: dataflow names for which description has been fetched. [>>](#.dfnames)
+    - `.df()`: gets [df object](#obj.df). [>>](#.df)
+* Methods concerning data structure definitions [>>] (#dsd)
+    - `.fetchDsd()`: fetches data structure definition for certain dataflow. [>>](#.fetchdsd)
     - [`.dsdNames()`](#.dsdnames): dataflow names for which dsd has been fetched.
     - [`.dsd()`](#.dsd): gets [dsd object] (#obj.dsd)
     - [`.dimensions()`](#.dimensions): dimensions for a certain dataflow.
