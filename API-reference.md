@@ -25,7 +25,9 @@ Return: eurostatDb module itself.
 What follows is a description of the objects that are used by eurostatDb.js.
 
 **dataflow (df) object**
+
 Gives description of dataflow.
+
 ```js
 {
    name: "dataflowname",
@@ -36,7 +38,9 @@ Gives description of dataflow.
 
 
 **data structure definition (dsd) object**
+
 Describes how the data of a dataflow is structured.
+
 ```js 
 {
     name: "dataflowname",
@@ -53,7 +57,9 @@ Describes how the data of a dataflow is structured.
 
 
 **table (tbl) object**
+
 Holds the fetched data and its description.
+
 ```js 
 {
     name: "dataflowname",
