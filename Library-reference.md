@@ -22,10 +22,14 @@ Table of contents:
     - [`.fetchData()`](#.fetchdata): fetches certain data.
     - [`.getRst()`](#.getrst): gets data (record set) from local database.
     - [`.fetchRst()`](#.fetchrst): gets data (record set) from local database after fetching any data that might be missing.
-* [Objects](#obj)
+* eurostatDb's [internal objects](#obj)
     - [df object](#obj.df)
     - [dsd object](#obj.dsd)
     - [tbl object](#obj.tbl)
+* [Objects that are arguments](#argobj) into methods.
+    - [fixDimFilter object](#obj.fixDimFilter)
+    - [varDimFilter object](#obj.varDimFilter)
+    - [fieldFilter object](#obj.fieldFilter)
 
 #<a name="intro"></a> Introduction
 
@@ -195,7 +199,7 @@ Return: eurostatDb module itself.
 
 
 
-#<a name="obj"></a> Objects
+#<a name="obj"></a> eurostatDb's internal objects
 What follows is a description of the objects that are used by eurostatDb.js.
 
 ##<a name="obj.df"></a> dataflow (df) object
@@ -246,6 +250,80 @@ Holds the fetched data and its description.
 * The `varDims` is the subset of `dimensions` (in the [dsd object](#obj.dsd)), for which the values were _not_ fixed when initialising the table. The values must be specified whenever fetching data.
 * The `fields` is the subset of `concepts` (in the [dsd object](#obj.dsd)) for which the values were _not_ fixed when initialising the table. It are the fields that are actually stored in the database (as compared to `concepts`, which are all fields that might be returned by the Eurostat API).
 
-## Example
+
+#<a name="argobj"></a> Objects that are arguments into methods
+Definitions of the objects that must be passed as arguments into several methods.
+
+##<a name="obj.fixDimFilter"></a> `fixDimFilter` object
+Used when initialising a table (see [`.initTable()`](#.inittable)). Defines which of the `dimensions` of the [dsd object](#obj.dsd) are to be "fixed" to a certain value. It also defines what that value is. The object is afterwards accessible as a property of the table object (`.tbl().fixDimFilter`) or through its dedicated method ([`.fixDimFilter()`](#.fixdimfilter)). The dimensions in the `fixDimFilter` are no longer saved for each record that is fetched, as their value is always the same.
+```js 
+{
+    fixdim1: "value1",
+    fixdim2: "value2",
+    ...
+}
+```
+Allowed properties and values:
+* The keys must be present in (and a subset of) the `dimensions` array of the [dsd object](#obj.dsd).
+* Each key must have a non-empty string value. Arrays, as to specify multiple values, are not allowed.
+* The values must be one of those shown in the code list of the dimension, see [`.codelistDict()`](#.codelistdict).
+
+For example, `{AGE: "TOTAL", FREQ: "A"}` is a valid `fixDimFilter` object for a table that is to hold data from a dataflow having (among others) the dimensions "AGE" and "FREQ", such as "demo_pjan" that is used in our [[examples|Elaborate example]]. `{AGE: ["Y1", "Y2"], FREQ: "A"}` and `{AGE: "", FREQ: "A"}` are invalid `fixDimFilter` objects.
+
+
+
+##<a name="obj.varDimFilter"></a> `varDimFilter` object
+Used when fetching a certain bulk of data with the [`.fetchData()`](#.fetchdata) method. During table initialisation, not all `dimensions` of the [dsd object](#obj.dsd) are fixed. The remaining "variable" dimensions are accessible as a property of the table object (`.tbl().varDims`) or through its dedicated method ([`.varDims()`](#.vardims)). For these variable dimensions, the `varDimFilter` object specifies, for which values of the variable dimensions, data must be fetched.
+```js 
+{
+    vardim1: "value1",
+    vardim2: ["value2a", "value2b", ...]
+    vardim3: "",
+    ...
+}
+```
+Allowed properties and values:
+* All of the dimensions in the `varDims` array of the [tbl object](#obj.tbl) must be present as keys.
+* Each value must be  
+    - a non-empty string (`vardim1` above), if only data for one value of that dimension should be fetched,
+    - an array of strings (`vardim2` above), if data for >1 value of that dimension should be fetched, or
+    - an empty string (`vardim3` above), if data for all values of that dimension should be fetched.
+* Each non-empty string value must be one of those shown in the code list of the dimension, see [`.codelistDict()`](#.codelistdict).
+
+For example, `{GEO: "NL", SEX: "T"}`, `{GEO: "NL", SEX: ""}`, `{GEO: "NL", SEX: ["M", "F"]}`, and `{GEO: ["NL", "BE", "LU"], SEX: ["M", "F"]}` are all valid `varDimFilter` objects for a table that has variable dimensions `.varDims() = ["GEO", "SEX"]`, such as "demo_pjan" as used in our [[examples|Elaborate example]]. 
+
+
+
+##<a name="obj.fieldFilter"></a> `fieldFilter` object
+Used when defining which recordset with data is wanted with the [`.fetchRst()`](#.fetchrst) or [`.getRst()`](#.getrst) method. This object is closely related to the [`varDimFilter`](#obj.varDimFilter) and will in practice often be identical. It has some additional freedoms though.
+```js 
+{
+    field1: "value1",
+    field2: ["value2a", "value2b", ...]
+    field3: "",
+    field4: {operator: value},
+    ...
+}
+```
+Allowed values:
+* All of the dimensions in the `varDims` array of the [tbl object](#obj.tbl) must be present as keys. (see note below)
+* All of the fields in the `fields` array of the [tbl object](#obj.tbl) **may** be present as keys.
+* Each value must be  
+    - a non-empty string (`field1` above), if only data for one value of that dimension should be fetched,
+    - an array of strings (`field2` above), if data for >1 value of that dimension should be fetched,
+    - an empty string (`field3` above), if data for all values of that dimension should be fetched, or
+    - a query object (`field4` above), if comparisons must be made. Possible values for "operator" are "gt", "gte", "lt", "lte" (>, >=, <, <=) to compare numeric values, or "left", "leftnocase", ... to compare string values. For a complete description, see [here](http://www.taffydb.com/writingqueries).
+* Each non-empty string value must be one of those shown in the code list of the dimension, see [`.codelistDict()`](#.codelistdict).
+
+If the recordset ought to contain all values for a certain variable dimension, it is possible to leave out this key and value from the `fieldFilter`, instead of putting an empty string. This is not recommended, however, as it obscures to the user the amount of records that might be returned. 
+
+When using [`.fetchRst()`](#.fetchrst), it is recommended to use a "query object" only on the `OBS_VALUE`, `OBS_STATUS`, and/or `OBS_FLAG` fields (or more generally, on the `fields` that are not in `varDims`). Reason is that a query is done on the data **after** it is fetched. If a query object is present on a `varDims` field, data is fetched for **all** values of this dimension, which is potentially a large set.
+
+Note that this issue is not present when first using [`.fetchData()`](#.fetchdata) to fetch specified data and then using [`.getRst()`](#.getrst) to get the recordset, because `.fetchData()` only accepts a [`varDimFilter`](#obj.varDimFilter) object - which does not accept query objects as property values - and `.getRst()` only works on the local data and does not need to fetch any data.
+
+For example, `{GEO: "NL", SEX: "T"}`, `{GEO: "NL", SEX: "T", OBS_VALUE:{gt:16e6}}`, `{GEO: ["BE", "NL", "LU"], SEX: "T", OBS_FLAG:"f"}`, and `{GEO: "", SEX: "", OBS_FLAG:{isString:true}` are all valid `fieldFilter` objects in our [[examples|Elaborate example]]. Note also that while the last one may not yield a great number of records, it does need to **fetch** many records in order to run the query against.
+
+
+## Examples
 
 For a sample use of these methods, see this [[short|Example]] or this [[elaborate|Elaborate example]] example.
