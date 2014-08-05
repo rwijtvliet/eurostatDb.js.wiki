@@ -2,6 +2,7 @@ A short example of how to use the eurostatDb.js library.
 
 Fetching population data for Netherlands and print to screen.
 
+## Code
 ```html
 <!DOCTYPE html>
 <html>
@@ -31,7 +32,8 @@ Fetching population data for Netherlands and print to screen.
 </html>
 ```
 
-Result:
+## Result:
+
 ![sample output](https://dl.dropbox.com/s/ecenju4u1w2jr9j/sample.png)
 
 
