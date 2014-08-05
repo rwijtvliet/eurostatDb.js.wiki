@@ -32,6 +32,18 @@ Fetching population data for Netherlands and print to screen.
 </html>
 ```
 
+### Explanation
+
+What's happening here?
+
+Line 1 specifies the name of the dataflow that I'm interested in, and fixes some of its dimensions and the time period. That way, annual data and age aggregates are always fetched, from the time period between 1995 and 2015.
+
+Line 2 fetches data for total population of Netherlands.
+
+Line 3 then uses this data to make a list.
+
+
+
 ### Result
 
 ![sample output](https://dl.dropbox.com/s/ecenju4u1w2jr9j/sample.png)
