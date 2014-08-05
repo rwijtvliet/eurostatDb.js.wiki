@@ -22,6 +22,8 @@ In this example, we'll be working from the console to explore the data that is a
 
 When using the library in code that is run "automatically", however, this approach would cause timing issues, which is solved by providing 'follow-up' methods as callback functions. See the [[short example|Example]] if you're unfamiliar with this.
 
+For a detailed description of all methods used here, see the library's [[reference|Library reference]].
+
 ##<a name="step1"></a> Step 1: Get list of dataflows
 First, I get a list of dataflows that could be relevant, by searching for "population".<br>
 ```js
@@ -165,4 +167,4 @@ Note that with ```.getRst()``` can only get recordsets that have already been fe
 
 ## More information
 
-For an detailed description of all methods, see the library's [[reference|Library reference]].
+For a detailed description of all methods, see the library's [[reference|Library reference]].
