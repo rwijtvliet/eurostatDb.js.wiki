@@ -3,4 +3,4 @@
     - [[short|Example]]
     - [[elaborate|Elaborate example]]
 * [[Reference|Library reference]]
-* [[Development|Library reference]]
+* [[Issues & dev|Known issues and future development]]
