@@ -38,7 +38,7 @@ What's happening here?
 
 Line 1 specifies the name of the dataflow that I'm interested in, and fixes some of its dimensions and the time period. That way, annual data and age aggregates are always fetched, from the time period between 1995 and 2015.
 
-Line 2 fetches data for total population of Netherlands.
+Line 2 fetches data for total population of Netherlands. This is done as a callback to make sure the table is ready to receive the data.
 
 Line 3 then uses this data to make a list.
 
