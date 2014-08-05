@@ -7,29 +7,29 @@ Table of contents:
     - `.df()`: gets [df object](#obj.df). [>>](#.df)
 * Methods concerning data structure definitions [>>] (#dsd)
     - `.fetchDsd()`: fetches data structure definition for certain dataflow. [>>](#.fetchdsd)
-    - [`.dsdNames()`](#.dsdnames): dataflow names for which dsd has been fetched.
-    - [`.dsd()`](#.dsd): gets [dsd object] (#obj.dsd)
-    - [`.dimensions()`](#.dimensions): dimensions for a certain dataflow.
-    - [`.codelistDict()`](#.codelistdict): dictionary object with codes, and their description, that can be used/found for certain field.
-* Methods concerning [tables] (#tbl)
-    - [`.initTable()`](#.inittable): (re)initialises table in database to hold data.
-    - [`.tbl()`](#.tbl): gets [tbl object](#obj.tbl).
-    - [`.tblNames()`](#.tblnames): dataflow names for which tbl has been initialised.
-    - [`.varDims()`](#.vardims): variable dimensions for a certain table. 
-    - [`.fixDims()`](#.fixdims): fixed dimensions for a certain table. 
-    - [`.fixDimFilter()`](#.fixdimfilter): fixed dimensions, and their values, for a certain table. 
+    - `.dsdNames()`: dataflow names for which dsd has been fetched. [>>](#.dsdnames)
+    - `.dsd()`: gets [dsd object] (#obj.dsd) [>>](#.dsd)
+    - `.dimensions()`: dimensions for a certain dataflow. [>>](#.dimensions)
+    - `.codelistDict()`: dictionary object with codes, and their description, that can be used/found for certain field. [>>](#.codelistdict)
+* Methods concerning tables [>>] (#tbl)
+    - `.initTable()`: (re)initialises table in database to hold data. [>>](#.inittable)
+    - `.tbl()`: gets [tbl object](#obj.tbl). [>>](#.tbl)
+    - `.tblNames()`: dataflow names for which tbl has been initialised. [>>](#.tblnames)
+    - `.varDims()`: variable dimensions for a certain table. [>>](#.vardims)
+    - `.fixDims()`: fixed dimensions for a certain table. [>>](#.fixdims)
+    - `.fixDimFilter()`: fixed dimensions, and their values, for a certain table. [>>](#.fixdimfilter)
 * Methods concerning [fetching data] (#fetch)
-    - [`.fetchData()`](#.fetchdata): fetches certain data.
-    - [`.getRst()`](#.getrst): gets data (record set) from local database.
-    - [`.fetchRst()`](#.fetchrst): gets data (record set) from local database after fetching any data that might be missing.
-* eurostatDb's [internal objects](#obj)
-    - [df object](#obj.df)
-    - [dsd object](#obj.dsd)
-    - [tbl object](#obj.tbl)
-* [Objects that are arguments](#argobj) into methods.
-    - [fixDimFilter object](#obj.fixDimFilter)
-    - [varDimFilter object](#obj.varDimFilter)
-    - [fieldFilter object](#obj.fieldFilter)
+    - `.fetchData()`: fetches certain data. [>>](#.fetchdata)
+    - `.getRst()`: gets data (record set) from local database. [>>](#.getrst)
+    - `.fetchRst()`: gets data (record set) from local database after fetching any data that might be missing. [>>](#.fetchrst)
+* eurostatDb's internal objects [>>](#obj)
+    - df object [>>](#obj.df)
+    - dsd object [>>](#obj.dsd)
+    - tbl object [>>](#obj.tbl)
+* Objects that are arguments into methods. [>>](#argobj)
+    - fixDimFilter object [>>](#obj.fixDimFilter)
+    - varDimFilter object [>>](#obj.varDimFilter)
+    - fieldFilter object [>>](#obj.fieldFilter)
 
 #<a name="intro"></a> Introduction
 
