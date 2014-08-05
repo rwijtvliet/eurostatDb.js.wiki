@@ -24,7 +24,7 @@ A more elaborate sample can be found [[here|Elaborate example]].
 
 ## Reference
 
-A description of all methods can be found in the [[Api reference|API reference]].
+A description of all methods can be found in the library [[reference|Library reference]].
 
 
 ## Dependencies
