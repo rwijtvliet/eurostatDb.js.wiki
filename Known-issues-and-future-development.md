@@ -9,4 +9,4 @@ If possible, this should be changed so that the library is not dependent on the 
 
 ## database
 
-eurostatDb.js stores its data internally in a [https://github.com/typicaljoe/taffydb](taffyDB). This library is awesome and fast, but it seems to lack the possibility to do more powerful (sql-like) queries and joins, although they seem to be in the works. Depending on needs, it might be necessary to consider using a different database library in the future; let us know if you have any thoughts on this.
+eurostatDb.js stores its data internally in a [taffy db](https://github.com/typicaljoe/taffydb). This library is awesome and fast, but it seems to lack the possibility to do more powerful (sql-like) queries and joins, although they seem to be in the works. Depending on needs, it might be necessary to consider using a different database library in the future; let us know if you have any thoughts on this.
