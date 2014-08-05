@@ -1,6 +1,5 @@
 A bit longer sample of how to use the eurostatDb.js library.
 
-# In long
 Typically, there are 5 steps in interacting with (eurostat) data.
 
 1. Get list of 'data flows' (=tables) that are available. [>](#step1)
@@ -8,12 +7,20 @@ Typically, there are 5 steps in interacting with (eurostat) data.
 3. Initialise local table(s) to hold retrieved information. [>](#step3)
 4. Fill local table(s). [>](#step4)
 4. Use the data. [>](#step5)
-  
+
+## Example  
+
 Suppose I'm interested in population data.
 Let's start by creating a database object. In the console, I type:
 ```js
 db = eurostatDb();
 ```
+
+#### Note
+
+In this example, we'll be working from the console to explore the data that is available and how to fetch and use it. In this setting, there is enough time for the data to be fetched before you can get around to the next step, and no problems arise with methods fetching the data asynchronously.
+
+When using the library in code that is run "automatically", however, this approach would cause timing issues, which is solved by providing 'follow-up' methods as callback functions. See the [[short example|Example]] if you're unfamiliar with this.
 
 ##<a name="step1"></a> Step 1: Get list of dataflows
 First, I get a list of dataflows that could be relevant, by searching for "population".<br>
@@ -156,6 +163,6 @@ var data = db.getRst("demo_pjan", {SEX:"T", GEO:"NL", OBS_VALUE:{gt:16e6}}, "TIM
 
 Note that with ```.getRst()``` can only get recordsets that have already been fetched. If I want to get recordsets of data that may or may not have already been fetched, I must use the asynchronous ```.fetchRst()``` as was done in the shorter sample above.
 
-####Concluding
+## Concluding
 
 There's more we can do, have a look in the documentation in the wiki!
