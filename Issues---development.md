@@ -1,3 +1,5 @@
+# Known issues and future development
+
 ## dataflow file
 
 eurostatDb.js depends on the file with dataflow names and descriptions, `all_latest_ESTAT_references=none_detail=full.xml`, being located in the `/js` directory. The reason is that Eurostat's API seems to not allow the fetching of this file by ajax call. Therefore, this file must be downloaded manually from its address at [http://www.ec.europa.eu/eurostat/SDMX/diss-web/rest/dataflow/ESTAT/all/latest](http://www.ec.europa.eu/eurostat/SDMX/diss-web/rest/dataflow/ESTAT/all/latest). 
