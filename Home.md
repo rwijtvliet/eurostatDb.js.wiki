@@ -1,12 +1,12 @@
 eurostatDb.js is a JavaScript library for fetching and storing (in memory) data from eurostat's API.
 
 
-### Why
+## Why
 
 Eurostat provides a wealth of information -- it's just pretty hard to get to and use. It provides the data over its API in a very 'rich' xml format that is a bit too overwhelming for many uses. This library aims at making things easier for use in javascript web applications.
 
 
-### Sample use
+## Sample use
 ```js
 db = eurostatDb();
 db.initTable("demo_pjan", {FREQ: "A", AGE: "TOTAL"}, {startYear: 1995, endYear: 2015}, function () {//1
@@ -22,12 +22,12 @@ The result is shown [[here|Example]].
 
 A more elaborate sample can be found [[here|Elaborate example]].
 
-### Reference
+## Reference
 
 A description of all methods can be found in the [[Api reference|API reference]].
 
 
-### Dependencies
+## Dependencies
 
 eurostatDb.js depends on 
 * jQuery (http://jquery.com/)
