@@ -1,7 +1,6 @@
 [Objects](#objects)
 * [Objects](#objects) - convert between data and visual encodings
-* [dsd object] (##dsdobject)
-* [dsd object] (#dsdobject)
+* [dsd object] (#dsd object)
 
 
 
@@ -50,7 +49,7 @@ Gives description of dataflow.
 * Descriptions are provided by Eurostat in English, German, and French.
 
 
-## dsdobject
+## dsd object
 
 Describes how the data of a dataflow is structured.
 
