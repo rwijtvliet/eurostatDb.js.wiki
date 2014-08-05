@@ -4,11 +4,9 @@
 * [dsd object] (#<dsd object>)
 * [dsd object] (#dsdobject)
 * [dsd object] (#dsd_object)
-* [dsd object] (<##dsd object>)
-* [dsd object] (##<dsd object>)
-* [dsd object] (##dsdobject)
-
-
+* [dsd object] (#(dsd_object))
+* [dsd object] ([#dsd_object])
+* [dsd object] ([#dsd object])
 
 ## [test](test)
 test 1
