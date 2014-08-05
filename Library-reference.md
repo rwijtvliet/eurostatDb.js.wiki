@@ -18,7 +18,7 @@ Table of contents:
     - `.varDims()`: variable dimensions for a certain table. [>>](#.vardims)
     - `.fixDims()`: fixed dimensions for a certain table. [>>](#.fixdims)
     - `.fixDimFilter()`: fixed dimensions, and their values, for a certain table. [>>](#.fixdimfilter)
-* Methods concerning [fetching data] (#fetch)
+* Methods concerning fetching data [>>] (#fetch)
     - `.fetchData()`: fetches certain data. [>>](#.fetchdata)
     - `.getRst()`: gets data (record set) from local database. [>>](#.getrst)
     - `.fetchRst()`: gets data (record set) from local database after fetching any data that might be missing. [>>](#.fetchrst)
