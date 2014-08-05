@@ -1,6 +1,6 @@
-[[Home|Home]]
-Examples
-    [[short|Example]]
-    [[elaborate|Elaborate example]]
-Reference
-    [[reference|Library reference]]
+*[[Home|Home]]
+*Examples
+    -[[short|Example]]
+    -[[elaborate|Elaborate example]]
+*Reference
+    -[[reference|Library reference]]
