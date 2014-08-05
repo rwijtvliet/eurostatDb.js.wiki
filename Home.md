@@ -19,7 +19,8 @@ db.initTable("demo_pjan", {FREQ: "A", AGE: "TOTAL"}, {startYear: 1995, endYear: 
 });
 ```
 The result is shown [[here|Example]].
-A more elaborate sample can be found [[here|Elaborate example]]
+
+A more elaborate sample can be found [[here|Elaborate example]].
 
 ### Reference
 
