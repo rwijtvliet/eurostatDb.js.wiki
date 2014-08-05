@@ -49,3 +49,7 @@ Line 3 then uses this data to make a list.
 In browser:
 
 ![sample output](https://dl.dropbox.com/s/ecenju4u1w2jr9j/sample.png)
+
+## More information
+
+For an detailed description of all methods, see the library's [[reference|Library reference]].
