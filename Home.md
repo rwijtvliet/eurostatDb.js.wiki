@@ -1,5 +1,3 @@
-# eurostatDb.js
-
 eurostatDb.js is a JavaScript library for fetching and storing (in memory) data from eurostat's API.
 
 
@@ -17,6 +15,9 @@ eurostatDb.js depends on
 so be sure to include those. 
 
 Also, the file ```all_latest_ESTAT_references=none_detail=full.xml``` which contains the dataflow names and descriptions, must be located in the ```/js``` directory.
+
+
+### Sample use
 
 
 ### Known issues and future development
