@@ -1,4 +1,6 @@
-# Known issues and future development
+This page collects known issues and ideas for future development. 
+
+Find anything missing? Let us know!
 
 ## dataflow file
 
