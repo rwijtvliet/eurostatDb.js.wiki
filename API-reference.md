@@ -1,3 +1,14 @@
+* [Objects](#objects) - convert between data and visual encodings
+
+
+
+## [test](test)
+test 1
+ 
+## [d3.scale (Scales)](Scales) 
+blabla
+
+
 eurostatDb.js provides a module function `eurostatDb()`, with methods used to fetch and return data. Many methods are asynchronous and rely on a callback function, though some are synchronous and return locally stored (i.e., previously fetched) data directly.
 
 Having called and saved `eurostatDb()` into a variable,
@@ -24,8 +35,7 @@ Return: eurostatDb module itself.
 # Objects
 What follows is a description of the objects that are used by eurostatDb.js.
 
-**dataflow (df) object**
-
+## dataflow (df) object
 Gives description of dataflow.
 
 ```js
@@ -37,7 +47,7 @@ Gives description of dataflow.
 * Descriptions are provided by Eurostat in English, German, and French.
 
 
-**data structure definition (dsd) object**
+## data structure definition (dsd) object
 
 Describes how the data of a dataflow is structured.
 
@@ -72,5 +82,5 @@ Holds the fetched data and its description.
 }
 ```
 * The `fixDims` is the subset of `dimensions` (in the dsd object), for which the values were fixed when initialising the table. The values they were given is stored in the `fixDimFilter`.
-* The `varDims` is the subset of `dimensions` (in the dsd object), for which the values were _not_ fixed when initialising the table. The values must be specified whenever fetching data.
+* The `varDims` is the subset of `dimensions` (in the [dsd object] (#data_structure_definition_(dsd)_object)), for which the values were _not_ fixed when initialising the table. The values must be specified whenever fetching data.
 * The `fields` is the subset of `concepts` (in the dsd object), for which the values were _not_ fixed when initialising the table. It are the fields that are actually stored in the database (as compared to `concepts`, which are all fields that might be returned by the Eurostat API).
