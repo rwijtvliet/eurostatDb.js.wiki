@@ -317,11 +317,11 @@ Allowed values:
 
 If the recordset ought to contain all values for a certain variable dimension, it is possible to leave out this key and value from the `fieldFilter`, instead of putting an empty string. This is not recommended, however, as it obscures to the user the amount of records that might be returned. 
 
-When using [`.fetchRst()`](#.fetchrst), it is recommended to use a "query object" only on the `OBS_VALUE`, `OBS_STATUS`, and/or `OBS_FLAG` fields (or more generally, on the `fields` that are not in `varDims`). Reason is that a query is done on the data **after** it is fetched. If a query object is present on a `varDims` field, data is fetched for **all** values of this dimension, which is potentially a large set.
+When using [`.fetchRst()`](#.fetchrst), it is recommended to use a "query object" only on the `OBS_VALUE`, `OBS_STATUS`, and/or `OBS_FLAG` fields (or more generally, on the `fields` that are not in `varDims`). Reason is that a query is done on the data _after_ it is fetched. If a query object is present on a `varDims` field, data is fetched for **all** values of this dimension, which is potentially a large set.
 
 Note that this issue is not present when first using [`.fetchData()`](#.fetchdata) to fetch specified data and then using [`.getRst()`](#.getrst) to get the recordset, because `.fetchData()` only accepts a [`varDimFilter`](#obj.varDimFilter) object - which does not accept query objects as property values - and `.getRst()` only works on the local data and does not need to fetch any data.
 
-For example, `{GEO: "NL", SEX: "T"}`, `{GEO: "NL", SEX: "T", OBS_VALUE:{gt:16e6}}`, `{GEO: ["BE", "NL", "LU"], SEX: "T", OBS_FLAG:"f"}`, and `{GEO: "", SEX: "", OBS_FLAG:{isString:true}` are all valid `fieldFilter` objects in our [[examples|Elaborate example]]. Note also that while the last one may not yield a great number of records, it does need to **fetch** many records in order to run the query against.
+For example, `{GEO: "NL", SEX: "T"}`, `{GEO: "NL", SEX: "T", OBS_VALUE:{gt:16e6}}`, `{GEO: ["BE", "NL", "LU"], SEX: "T", OBS_FLAG:"f"}`, and `{GEO: "", SEX: "", OBS_FLAG:{isString:true}` are all valid `fieldFilter` objects in our [[examples|Elaborate example]]. Note also that while the last one may not yield a great number of records, it does need to _fetch_ many records in order to run the query against.
 
 
 ## Examples
