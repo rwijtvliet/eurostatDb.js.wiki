@@ -32,5 +32,6 @@ Fetching population data for Netherlands and print to screen.
 ```
 
 Result:
+![sample output](https://www.dropbox.com/s/ecenju4u1w2jr9j/sample.png)
 
 
