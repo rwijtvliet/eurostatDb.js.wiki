@@ -3,11 +3,11 @@ A bit longer sample of how to use the eurostatDb.js library.
 # In long
 Typically, there are 5 steps in interacting with (eurostat) data.
 
-1. Get list of 'data flows' (=tables) that are available. [==>](#step1)
-2. Get 'data structure definition' for a certain data flow.
-3. Initialise local table(s) to hold retrieved information.
-4. Fill local table(s).
-4. Use the data.
+1. Get list of 'data flows' (=tables) that are available. [>](#step1)
+2. Get 'data structure definition' for a certain data flow. [>](#step2)
+3. Initialise local table(s) to hold retrieved information. [>](#step3)
+4. Fill local table(s). [>](#step4)
+4. Use the data. [>](#step5)
   
 Suppose I'm interested in population data.
 Let's start by creating a database object. In the console, I type:
@@ -60,7 +60,7 @@ which, after a few moments, sets the variable ```myDsd``` to the following objec
       codelists:[
           {name:"AGE",codes:[{name:"TOTAL",descr:"Total"}, {name:"Y_LT1",descr:"Less than 1 year"}, {name:"Y1",descr:"1 year"},...,{name:"Y108",descr:"108 years"},{name:"Y109",descr:"109 years"},{name:"Y_OPEN",descr:"Open-ended age class"},{name:"UNK",descr:"Unknown"}]},
           {name:"FREQ","codes":[{name:"D",descr:"Daily"},{name:"W",descr:"Weekly"},{name:"Q",descr:"Quarterly"},{name:"A",descr:"Annual"},{name:"M",descr:"Monthly"},{name:"H",descr:"Semi-annual"}]},
-          {name:"GEO","codes":[{name:"EU28",descr:"European Union (28 countries)"},{name:"EU27",descr:"European Union (27 countries)"},{name:"EA18",descr:"Euro area (18 countries)"},{name:"EA17",descr:"Euro area (17 countries)"},{name:"EA16",descr:"Euro area (16 countries)"},{name:"BE",descr:"Belgium"},{name:"BG",descr:"Bulgaria"},{name:"CZ",descr:"Czech Republic"},{name:"DK",descr:"Denmark"},{name:"DE",descr:"Germany (until 1990 former territory of the FRG)"},{name:"DE_TOT",descr:"Germany (including former GDR)"},{name:"EE",descr:"Estonia"},{name:"IE",descr:"Ireland"},{name:"EL",descr:"Greece"},{name:"ES",descr:"Spain"},{name:"FR",descr:"France"},{name:"FX",descr:"France (metropolitan)"},{name:"HR",descr:"Croatia"},{name:"IT",descr:"Italy"},{name:"CY",descr:"Cyprus"},{name:"LV",descr:"Latvia"},{name:"LT",descr:"Lithuania"},{name:"LU",descr:"Luxembourg"},{name:"HU",descr:"Hungary"},{name:"MT",descr:"Malta"},{name:"NL",descr:"Netherlands"},{name:"AT",descr:"Austria"},{name:"PL",descr:"Poland"},{name:"PT",descr:"Portugal"},{name:"RO",descr:"Romania"},{name:"SI",descr:"Slovenia"},{name:"SK",descr:"Slovakia"},{name:"FI",descr:"Finland"},{name:"SE",descr:"Sweden"},{name:"UK",descr:"United Kingdom"},{name:"EEA31",descr:"European Economic Area (EU-28 plus IS, LI, NO)"},{name:"EEA30",descr:"European Economic Area (EU-27 plus IS, LI, NO)"},{name:"EFTA",descr:"European Free Trade Association"},{name:"IS",descr:"Iceland"},{name:"LI",descr:"Liechtenstein"},{name:"NO",descr:"Norway"},{name:"CH",descr:"Switzerland"},{name:"ME",descr:"Montenegro"},{name:"MK",descr:"Former Yugoslav Republic of Macedonia, the"},{name:"RS",descr:"Serbia"},{name:"TR",descr:"Turkey"},{name:"AL",descr:"Albania"},{name:"AD",descr:"Andorra"},{name:"BY",descr:"Belarus"},{name:"BA",descr:"Bosnia and Herzegovina"},{name:"XK",descr:"Kosovo (under United Nations Security Council Resolution 1244/99)"},{name:"MD",descr:"Moldova"},{name:"MC",descr:"Monaco"},{name:"RU",descr:"Russia"},{name:"SM",descr:"San Marino"},{name:"UA",descr:"Ukraine"},{name:"AM",descr:"Armenia"},{name:"AZ",descr:"Azerbaijan"},{name:"GE",descr:"Georgia"}]},
+          {name:"GEO","codes":[{name:"EU28",descr:"European Union (28 countries)"},{name:"EU27",descr:"European Union (27 countries)"},{name:"EA18",descr:"Euro area (18 countries)"},{name:"EA17",descr:"Euro area (17 countries)"},{name:"EA16",descr:"Euro area (16 countries)"},{name:"BE",descr:"Belgium"},{name:"BG",descr:"Bulgaria"},{name:"CZ",descr:"Czech Republic"},{name:"DK",descr:"Denmark"},{name:"DE",descr:"Germany (until 1990 former territory of the FRG)"},{name:"DE_TOT",descr:"Germany (including former GDR)"},{name:"EE",descr:"Estonia"},{name:"IE",descr:"Ireland"},{name:"EL",descr:"Greece"},{name:"ES",descr:"Spain"},{name:"FR",descr:"France"},{name:"FX",descr:"France (metropolitan)"},{name:"HR",descr:"Croatia"},...]},
           {name:"OBS_FLAG","codes":[{name:"f",descr:"forecast"},{name:"u",descr:"extremely unreliable data"},{name:"e",descr:"estimated value"},{name:"s",descr:"eurostat estimate"},{name:"b",descr:"break in series"},{name:"c",descr:"confidential"},{name:"r",descr:"revised value"},{name:"p",descr:"provisional value"},{name:"n",descr:"not significant"},{name:"i",descr:"see explanatory notes"}]},
           {name:"OBS_STATUS","codes":[{name:"na",descr:"not available"},{name:"-",descr:"not applicable or real zero or zero by default"},{name:"0",descr:"less than half of the unit used"}]},
           {name:"SEX","codes":[{name:"T",descr:"Total"},{name:"M",descr:"Males"},{name:"F",descr:"Females"}]}
@@ -70,11 +70,11 @@ which, after a few moments, sets the variable ```myDsd``` to the following objec
 Here, the ```dimensions``` property describes the fields for which values are needed in order to fetch data, and the ```concepts``` property describes the fields that might be present in that data.
 Think of the ```dimensions``` as the input array, and the ```concepts``` as the output array. As we'll see in the next step, however, we don't need to specify the values of all input array elements each time we fetch data. Instead, we can "fix" some dimensions which are always the same.
 
-The final property, ```codelists```, describes the values that the dimensions can be given when fetching data. In order to make it easier using them, there is a method ```.codelistDict``` that returns a dictionary object with code:description pairs, like so: 
+The final property, ```codelists```, describes the values that the dimensions can be given when fetching data. In order to make it easier using them, there is a method `.codelistDict` that returns a dictionary object with code:description pairs, like so: 
 ```js 
-db.codeListDict("demo_pjan", "SEX");
+db.codelistDict("demo_pjan", "SEX");
 ```
-which returns ```{T:"Total",M:"Males",F:"Females"}```.
+which returns `{T:"Total",M:"Males",F:"Females"}`.
 
 
 ##<a name="step3"></a> Step 3: Initialise local table
