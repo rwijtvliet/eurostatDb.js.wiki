@@ -1,4 +1,4 @@
-A short example of how to use the eurostatDb.js library.
+<a name="sample"></a>A short example of how to use the eurostatDb.js library.
 
 Fetching population data for Netherlands and print to screen.
 
