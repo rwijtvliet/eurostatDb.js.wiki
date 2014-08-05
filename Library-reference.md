@@ -245,3 +245,7 @@ Holds the fetched data and its description.
 * The `fixDims` is the subset of `dimensions` (in the [dsd object](#obj.dsd)), for which the values were fixed when initialising the table. The values they were given is stored in the `fixDimFilter`.
 * The `varDims` is the subset of `dimensions` (in the [dsd object](#obj.dsd)), for which the values were _not_ fixed when initialising the table. The values must be specified whenever fetching data.
 * The `fields` is the subset of `concepts` (in the [dsd object](#obj.dsd)) for which the values were _not_ fixed when initialising the table. It are the fields that are actually stored in the database (as compared to `concepts`, which are all fields that might be returned by the Eurostat API).
+
+## Example
+
+For a sample use of these methods, see this [[short|Example]] or this [[elaborate|Elaborate example]] example.
