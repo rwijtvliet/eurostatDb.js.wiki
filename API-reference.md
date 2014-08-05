@@ -47,7 +47,7 @@ In this document, the following abbreviations are used:
 
 #<a name="df"></a> Dataflow
 
-####<a name=".fetchdfs"></a> `.fetchDfs([filter [, callback]])`
+##<a name=".fetchdfs"></a> `.fetchDfs([filter [, callback]])`
 Prepares dataflow objects that describe what data are available from eurostat server.
 
 Arguments: 
@@ -56,13 +56,13 @@ Arguments:
 
 Return: eurostatDb module itself.
 
-####<a name=".dfnames"></a> `.dfNames()`
+##<a name=".dfnames"></a> `.dfNames()`
 
 Arguments: none.
 
 Return: Array of dataflow names for which description has been fetched.
 
-####<a name=".df"></a> `.df(name)`
+##<a name=".df"></a> `.df(name)`
 
 Arguments: dataflow name.
 
@@ -71,7 +71,7 @@ Return: clone of fetched [df object](#obj.df).
 
 #<a name="dsd"></a> Data structure definition
 
-####<a name=".fetchdsd"></a> `.fetchDsd(name [, callback]])`
+##<a name=".fetchdsd"></a> `.fetchDsd(name [, callback]])`
 Fetches, through eurostat server API, data structure definition, for certain dataflow.
 
 Arguments: 
@@ -80,25 +80,25 @@ Arguments:
 
 Return: eurostatDb module itself.
 
-####<a name=".dsd"></a> `.dsd(name)`
+##<a name=".dsd"></a> `.dsd(name)`
 
 Arguments: dataflow name.
 
 Return: clone of fetched [dsd object](#obj.dsd).
 
-####<a name=".dsdnames"></a> `.dsdNames()`
+##<a name=".dsdnames"></a> `.dsdNames()`
 
 Arguments: none.
 
 Return: Array of dataflow names for which dsd has been fetched.
 
-####<a name=".dimensions"></a> `.dimensions(name)`
+##<a name=".dimensions"></a> `.dimensions(name)`
 
 Arguments: dataflow name.
 
 Return: clone of array of dimensions for a certain dataflow.
 
-####<a name=".codelistdict"></a> `.codelistDict([name [, field]])`
+##<a name=".codelistdict"></a> `.codelistDict([name [, field]])`
               
 Dictionary object with codes, and their description, that can be used/found for certain field.
 
@@ -114,8 +114,8 @@ Return:
 
 #<a name="tbl"></a> Table
 
-####<a name=".inittable"></a> `.initTable(name [, fixDimFilter][, timePeriod][, callback]])`
-(Re)initialises table in database to hold data.
+##<a name=".inittable"></a> `.initTable(name [, fixDimFilter][, timePeriod][, callback]])`
+(Re)initialises table in database to hold data. Runs [`.fetchDsd()`](#.fetchdsd) if [dsd object](#obj.dsd) not yet fetched.
 
 Arguments: 
 * dataflow name.
@@ -125,31 +125,31 @@ Arguments:
 
 Return: eurostatDb module itself.
 
-####<a name=".tbl"></a> `.tbl(name)`
+##<a name=".tbl"></a> `.tbl(name)`
 
 Arguments: dataflow name.
 
 Return: clone of [tbl object](#obj.tbl).
 
-####<a name=".tblnames"></a> `.tblNames()`
+##<a name=".tblnames"></a> `.tblNames()`
 
 Arguments: none.
 
 Return: Array of dataflow names for which tbl has been initialised.
 
-####<a name=".vardims"></a> `.varDims(name)`
+##<a name=".vardims"></a> `.varDims(name)`
 
 Arguments: dataflow name.
 
 Return: clone of array of variable dimensions for a certain table. These are used in fetching data from a dataflow to store in the table (see [`.fetchData()`](#.fetchdata)).
 
-####<a name=".fixdims"></a> `.fixDims(name)`
+##<a name=".fixdims"></a> `.fixDims(name)`
 
 Arguments: dataflow name.
 
 Return: clone of array of fixed dimensions for a certain table. These are the dimensions for which a value was passed when initialising the table (see [`.initTable()`](#.inittable)).
 
-####<a name=".fixdimfilter"></a> `.fixDimFilter(name)`
+##<a name=".fixdimfilter"></a> `.fixDimFilter(name)`
 
 Arguments: dataflow name.
 
@@ -159,7 +159,7 @@ Return: clone of fixDimFilter object, describing which dimensions are fixed to w
 
 #<a name="fetch"></a> Fetching data
 
-####<a name=".fetchdata"></a> `.fetchData(name, varDimFilter [, callback])`
+##<a name=".fetchdata"></a> `.fetchData(name, varDimFilter [, callback])`
 Fetches certain data, through eurostat server API.
 
 Arguments: 
@@ -169,7 +169,7 @@ Arguments:
 
 Return: eurostatDb module itself.
 
-####<a name=".getrst"></a> `.getRst(name, fieldFilter [, orderString])`
+##<a name=".getrst"></a> `.getRst(name, fieldFilter [, orderString])`
 Gets data (record set) from local database.
 
 Arguments: 
@@ -182,7 +182,7 @@ Return: array with records; each record is object with scheme `{field: value}`.
 NB: `.getRst()` is a synchronous function. If data is available from API, but not fetched yet, `.getRst()` does not wait to retrieve those data.
 
 
-####<a name=".fetchrst"></a> `.fetchRst(name, fieldFilter [, orderString][, callback])`
+##<a name=".fetchrst"></a> `.fetchRst(name, fieldFilter [, orderString][, callback])`
 gets data (record set) from local database after fetching, through eurostat API, any data that might be missing.
 
 Arguments: 
