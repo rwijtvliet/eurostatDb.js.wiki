@@ -2,5 +2,5 @@
 * Examples
     - [[short|Example]]
     - [[elaborate|Elaborate example]]
-* Reference
-    - [[reference|Library reference]]
+* [[Reference|Library reference]]
+* [[Development|Library reference]]
