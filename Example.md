@@ -52,4 +52,4 @@ In browser:
 
 ## More information
 
-For an detailed description of all methods, see the library's [[reference|Library reference]].
+For a detailed description of all methods, see the library's [[reference|Library reference]].
