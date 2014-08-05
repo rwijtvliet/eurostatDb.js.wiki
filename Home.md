@@ -1,5 +1,4 @@
-eurostatDb.js is a JavaScript library for fetching and storing (in memory) data from eurostat's API.
-
+eurostatDb.js is a JavaScript library for fetching and storing (in memory) data from [eurostat's API](http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1)
 
 ## Why
 
