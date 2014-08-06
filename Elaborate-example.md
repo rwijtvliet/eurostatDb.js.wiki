@@ -165,6 +165,6 @@ var data = db.getRst("demo_pjan", {SEX:"T", GEO:"NL", OBS_VALUE:{gt:16e6}}, "TIM
 
 Note that with ```.getRst()``` can only get recordsets that have already been fetched. If I want to get recordsets of data that may or may not have already been fetched, I must use the asynchronous ```.fetchRst()``` as was done in the shorter sample above.
 
-## More information
+## Tell me more
 
 For a detailed description of all methods, see the library's [[reference|Library reference]].
