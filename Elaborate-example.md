@@ -2,11 +2,11 @@ A bit longer sample of how to use the eurostatDb.js library.
 
 Typically, there are 5 steps in interacting with (eurostat) data.
 
-1. Get list of 'data flows' (=tables) that are available. [>](#step1)
-2. Get 'data structure definition' for a certain data flow. [>](#step2)
-3. Initialise local table(s) to hold retrieved information. [>](#step3)
-4. Fill local table(s). [>](#step4)
-4. Use the data. [>](#step5)
+1. Get list of 'data flows' (=tables) that are available [>>](#step1)
+2. Get 'data structure definition' for a certain data flow [>>](#step2)
+3. Initialise local table(s) to hold retrieved information [>>](#step3)
+4. Fill local table(s) [>>](#step4)
+4. Use the data [>>](#step5)
 
 ## Example  
 
