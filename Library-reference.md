@@ -35,7 +35,7 @@ Table of contents:
 
 eurostatDb.js provides a module function `eurostatDb()`, with methods used to fetch and return data. Some methods are asynchronous and rely on a callback function, and others are synchronous and return locally stored (i.e., previously fetched) data directly.
 
-#### Conventions
+### Conventions
 
 ######method names
 
@@ -52,7 +52,7 @@ In this document, the following abbreviations are used:
 * dsd = data structure definition: scheme describing how the data from this source is structured.
 * tbl = table: internal object in eurostatDb.js module used to hold the fetched data.
 
-#### Before all else
+### Before all else
 Having called and saved `eurostatDb()` into a variable, e.g.
 ```js
 var db = eurostatDb();
