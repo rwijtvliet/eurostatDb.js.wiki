@@ -33,21 +33,31 @@ Table of contents:
 
 #<a name="intro"></a> Introduction
 
-eurostatDb.js provides a module function `eurostatDb()`, with methods used to fetch and return data. Many methods are asynchronous and rely on a callback function, though some are synchronous and return locally stored (i.e., previously fetched) data directly.
+eurostatDb.js provides a module function `eurostatDb()`, with methods used to fetch and return data. Some methods are asynchronous and rely on a callback function, and others are synchronous and return locally stored (i.e., previously fetched) data directly.
 
-#### Before all else
-Having called and saved `eurostatDb()` into a variable,
-```js
-var db = eurostatDb();
-```
-we can start calling its methods.
+#### Conventions
+
+**method names**
+
+As a rule, the methods with names starting with 'fetch' are asynchronous and require a callback function. The method `initTable()` also requires a callback, as it depends on `fetchDsd()`. All other methods are synchronous.
+
+**callback functions**
+
+All callback functions in this library take 2 arguments: an error object (if an error occurred; `null` otherwise), and the data that was fetched.
 
 #### Abbreviations and definitions
+
 In this document, the following abbreviations are used:
 * df = dataflow: Eurostat data source, accessible through its API.
 * dsd = data structure definition: scheme describing how the data from this source is structured.
 * tbl = table: internal object in eurostatDb.js module used to hold the fetched data.
 
+#### Before all else
+Having called and saved `eurostatDb()` into a variable, e.g.
+```js
+var db = eurostatDb();
+```
+we can start calling its methods.
 
 #<a name="df"></a> Dataflow
 
