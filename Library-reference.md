@@ -37,15 +37,15 @@ eurostatDb.js provides a module function `eurostatDb()`, with methods used to fe
 
 ### Conventions
 
-######method names
+#####Method names
 
 As a rule, the methods with names starting with 'fetch' are asynchronous and require a callback function. The method `initTable()` also requires a callback, as it depends on `fetchDsd()`. All other methods are synchronous.
 
-######callback functions
+#####Callback functions
 
 All callback functions in this library take 2 arguments: an error object (if an error occurred; `null` otherwise), and the data that was fetched.
 
-###### Abbreviations and definitions
+#####Abbreviations and definitions
 
 In this document, the following abbreviations are used:
 * df = dataflow: Eurostat data source, accessible through its API.
