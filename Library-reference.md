@@ -123,7 +123,7 @@ Return:
 
 Arguments: 
 * dataflow name.
-* (optional) fixDimFilter object, describing which dimensions are fixed to which values. Basic scheme: `{dimension: value}`. See [fixDimFilter object](#.fixDimFilter) for more information.
+* (optional) fixDimFilter object, describing which dimensions are fixed to which values. Basic scheme: `{dimension: value}`. See [fixDimFilter object](#obj.fixDimFilter) for more information.
 * (optional) timePeriod object, describing time period of which to retrieve data. Basic scheme: `{startYear: xxxx, endYear: xxxx}`. Must contain at least one of the properties `startYear` and `endYear`. If omitted: all available years.
 * (optional) callback function called after table initialisation, with as argument the error object (if applicable) and a clone of the [tbl object](#obj.tbl).
 
@@ -157,7 +157,7 @@ Return: clone of array of fixed dimensions for a certain table. These are the di
 
 Arguments: dataflow name.
 
-Return: clone of [fixDimFilter object](#.fixDimFilter), describing which dimensions are fixed to which values. Basic scheme: {dimension: value}. This is the object that was passed when initialising the table (see [`.initTable()`](#.inittable)).
+Return: clone of [fixDimFilter object](#obj.fixDimFilter), describing which dimensions are fixed to which values. Basic scheme: {dimension: value}. This is the object that was passed when initialising the table (see [`.initTable()`](#.inittable)).
 
 
 
@@ -168,7 +168,7 @@ Fetches certain data, through eurostat server API.
 
 Arguments: 
 * dataflow name.
-* varDimFilter object, describing which dimensions are fixed to which values. Basic scheme: `{dimension: value}`. Here, the `value` can also be an array to fetch for multiple values of a dimension, or "" (empty string) to fetch all available values of a dimension. See [varDimFilter object](#.varDimFilter ) for more information.
+* varDimFilter object, describing which dimensions are fixed to which values. Basic scheme: `{dimension: value}`. Here, the `value` can also be an array to fetch for multiple values of a dimension, or "" (empty string) to fetch all available values of a dimension. See [varDimFilter object](#obj.varDimFilter ) for more information.
 * (optional) callback function called when ALL data is available, with as argument the error object (if applicable) and the records that were fetched to complete the data.
 
 Return: eurostatDb module itself.
@@ -178,7 +178,7 @@ Gets data (record set) from local database.
 
 Arguments: 
 * dataflow name.
-* fieldFilter object, describing which records to get. See [fieldFilter object](#.fieldFilter ) for more information.
+* fieldFilter object, describing which records to get. See [fieldFilter object](#obj.fieldFilter ) for more information.
 * (optional) order string, e.g. "OBS_VALUE asec" or "TIME desc". If omitted: ordered by ascending TIME field value.
 
 Return: array with records; each record is object with scheme `{field: value}`.
@@ -191,7 +191,7 @@ gets data (record set) from local database after fetching, through eurostat API,
 
 Arguments: 
 * dataflow name.
-* fieldFilter object, describing which records to get. See [fieldFilter object](#.fieldFilter ) for more information.
+* fieldFilter object, describing which records to get. See [fieldFilter object](#obj.fieldFilter ) for more information.
 * (optional) order string, e.g. "OBS_VALUE asec" or "TIME desc". If omitted: ordered by ascending TIME field value.
 * (optional) callback function called after all data is available, with as argument the error object (if applicable) and the record set. The record set is an array with records; each record is object with scheme `{field: value}`.
 
