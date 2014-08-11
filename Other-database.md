@@ -1,4 +1,4 @@
-##or: I want to use database <<"insert db here">> instead of taffydb
+##I want to use database <<`insert db here`>> instead of taffydb
 
 The eurostatDb.js module holds data while the web page is open. For this, it uses taffydb.js. 
 
@@ -34,4 +34,4 @@ The `.fetchRst()` and `.getRst()` will continue to use and query the taffydb ins
 
 Especially `.fetchRst()` does not play nice with using a second database, as it will go and fetch any missing data when it's being called. This means it fills the taffydb without returning the records it added, meaning the second database is going to be out of sync (i.e., be missing data).
 
-As written in the [[|]] section, in some future time another database might be considered for use. If you have any thoughts on this, be sure to let me know!
+As written in the [[issues and development|Known issues and future development]] section, in some future time another database might be considered for use. If you have any thoughts on this, be sure to let me know!
