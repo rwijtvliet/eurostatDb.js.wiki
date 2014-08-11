@@ -28,7 +28,7 @@ You can now also store the data in your own database more 'permanently' than eur
 
 ####...but
 
-But eurostatDb _cannot_ use this database to retrieve data.
+But eurostatDb _cannot_ use this database to retrieve data from.
 
 The `.fetchRst()` and `.getRst()` will continue to use and query the taffydb inside the module instead of "your" database, so you will not want to use those. 
 
