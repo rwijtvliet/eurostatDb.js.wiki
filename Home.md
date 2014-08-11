@@ -39,7 +39,7 @@ Also, the file `all_latest_ESTAT_references=none_detail=full.xml` which contains
 
 #### I want to use database *** instead of taffydb
 
-Check [[this|Other database]]() out
+Check [[this|Other database]] out.
 
 
 ## Known issues and future development
