@@ -4,7 +4,7 @@ The eurostatDb.js module holds data while the web page is open. For this, it use
 
 ####Q: Can I use another database?
 
-####Yes, you can...
+####A: Yes, you can...
 
 You _can_ use your own database to store data. 
 
