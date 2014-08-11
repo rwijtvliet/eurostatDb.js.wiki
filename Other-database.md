@@ -20,7 +20,7 @@ db.initTable("demo_pjan", {FREQ: "A", AGE: "TOTAL"}, {startYear: 1995, endYear: 
 });
 ```
 
-Note that, although taffydb is no longer being queried, it is still being used behind the scenes to hold data and to check which data has already been fetched before. Accordingly, it still needs to be included in you project.
+Note that, although taffydb is no longer being queried by your code, it is still being used behind the scenes to hold data and to check which data has already been fetched before. Accordingly, it still needs to be included in you project.
 
 Also note that, the `rst` (recordset) only contains the records that are _new_, so you can store the data into your own database without checking for duplicates.
 
