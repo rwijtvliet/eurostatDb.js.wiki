@@ -10,7 +10,7 @@ The library has been changed to use promises instead of callbacks from v1+. v0+ 
 
 ## Sample use
 
-v1+:
+v1 (current):
 ```js
 db = eurostatDb();
 db.tblQinit("demo_pjan", {FREQ: "A", AGE: "TOTAL"}, {startYear: 1995, endYear: 2015}); //1
@@ -20,18 +20,6 @@ db.rstQ("demo_pjan", {SEX: "T", GEO: "NL"}, "TIME ASEC") //2
         rst.forEach(function (r) {$("ul").append("<li>In " + r.TIME + ": " + r.OBS_VALUE + "</li>");});//3
     })
     .catch(function (e) {alert(e);});
-```
-v0+ (deprecated):
-```js
-db = eurostatDb();
-db.initTable("demo_pjan", {FREQ: "A", AGE: "TOTAL"}, {startYear: 1995, endYear: 2015}, function () {//1
-    db.fetchRst("demo_pjan", {SEX: "T", GEO:"NL"}, "TIME ASEC", function (error, rst) {//2
-
-        if (error) {alert (error); return;}
-        $("div#info").prepend("<h2>Total population in the Netherlands:</h2>");
-        rst.forEach(function(r) {$("ul").append("<li>In " + r.TIME + ": " + r.OBS_VALUE + "</li>");});//3
-    });
-});
 ```
 The result is shown [[here|Example (v1)]] (v0 [[here|Example (v0)]]).
 
