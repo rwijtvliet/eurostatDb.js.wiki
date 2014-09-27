@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * Examples
-    - [[short|Example]]
+    - [[short|Example (v0)]]
     - [[elaborate|Elaborate example]]
 * [[Reference|Library reference]]
 * [[Use other db|Other database]]
