@@ -3,6 +3,6 @@
     - Examples
         - [[short|Example (v0)]]
         - [[elaborate|Elaborate example (v0)]]
-    - [[Reference|Library reference]]
-    - [[Use other db|Other database]]
+    - [[Reference|Library reference (v0)]]
+* [[Use other db|Other database]]
 * [[Issues & dev|Known issues and future development]]
