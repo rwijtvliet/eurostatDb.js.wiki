@@ -1,7 +1,7 @@
 * [[Home|Home]]
 
 * v0
-    - Examples (v0)
+    - Examples
         - [[short|Example (v0)]]
         - [[elaborate|Elaborate example (v0)]]
     - [[Reference|Library reference]]
