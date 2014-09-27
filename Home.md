@@ -6,7 +6,7 @@ Eurostat provides a wealth of information -- it's just pretty hard to get to and
 
 ## Versions
 
-The library has been changed to use promises instead of callbacks from v1+. v0+ has been deprecated and should no longer be used.
+The library has been changed to use promises instead of callbacks from v1. v0 has been deprecated and should no longer be used.
 
 ## Sample use
 
