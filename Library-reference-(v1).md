@@ -34,7 +34,7 @@ As a rule, the methods with 'Q' in their name are asynchronous and return a prom
 
 #####Promise functions
 
-All promise methods are resolved with the data that was fetched (what exactly data that is, is mentioned in the method description). If a promise fails, it is rejected with an error. In some cases (where it is mentioned) progress is also reported.
+All promise methods are resolved with the data that was fetched. If a promise fails, it is rejected with an error. In some cases (where it is mentioned) progress is also reported.
 
 #####Abbreviations and definitions
 
