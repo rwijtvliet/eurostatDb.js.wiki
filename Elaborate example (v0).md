@@ -20,9 +20,9 @@ db = eurostatDb();
 
 In this example, we'll be working from the console to explore the data that is available and how to fetch and use it. In this setting, there is enough time for the data to be fetched before you can get around to the next step, and no problems arise with methods fetching the data asynchronously.
 
-When using the library in code that is run "automatically", however, this approach would cause timing issues, which is solved by providing 'follow-up' methods as callback functions. See the [[short example|Example]] if you're unfamiliar with this.
+When using the library in code that is run "automatically", however, this approach would cause timing issues, which is solved by providing 'follow-up' methods as callback functions. See the [[short example|Example (v0)]] if you're unfamiliar with this.
 
-For a detailed description of all methods used here, see the library's [[reference|Library reference]].
+For a detailed description of all methods used here, see the library's [[reference|Library reference (v0)]].
 
 ##<a name="step1"></a> Step 1: Get list of dataflows
 First, I get a list of dataflows that could be relevant, by searching for "population".<br>
