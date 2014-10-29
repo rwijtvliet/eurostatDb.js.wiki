@@ -167,4 +167,4 @@ Note that with ```.getRst()``` can only get recordsets that have already been fe
 
 ## Tell me more
 
-For a detailed description of all methods, see the library's [[reference|Library reference]].
+For a detailed description of all methods, see the library's [[reference|Library reference (v0)]] to version 0.
