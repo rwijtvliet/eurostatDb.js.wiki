@@ -64,9 +64,8 @@ we can start calling its methods.
 #<a name="df"></a> Dataflow
 
 ##<a name=".fetchdfs"></a> `.fetchDfs([filter [, callback]])`
-Prepares dataflow objects that describe what data are available from eurostat server.
-
-Arguments: 
+Prepares dataflow objects that describe what data are available from eurostat server.  
+Arguments:  
 * (optional) filter word, or array with filter words, of which dataflow name or dataflow description must include >=1 to be saved. If omitted or "": all available on eurostat server.
 * (optional) callback function with as argument the error object (if applicable) and a clone of the array of [df objects](#obj.df).
 
