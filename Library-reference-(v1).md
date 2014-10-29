@@ -1,4 +1,4 @@
-Description of methods and objects for v0 of eurostatDb.js
+Description of methods and objects for v1 of eurostatDb.js
 
 Table of contents:
 
