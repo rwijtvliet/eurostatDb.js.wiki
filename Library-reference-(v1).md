@@ -4,26 +4,15 @@ Table of contents:
 
 * Introduction [>>](#intro)
 * Methods concerning dataflows [>>] (#df)
-    - `.fetchDfs()`: prepares dataflow objects that describe what data are available from eurostat server. [>>](#.fetchdfs)
-    - `.df()`: gets [df object](#obj.df). [>>](#.df)
-    - `.dfNames()`: dataflow names for which description has been fetched. [>>](#.dfnames)
+    - `.dfsQ()`: gets [dataflow object](#obj.df)s that describe what data are available from eurostat server. [>>](#.dfsQ)
 * Methods concerning data structure definitions [>>] (#dsd)
-    - `.fetchDsd()`: fetches data structure definition for certain dataflow. [>>](#.fetchdsd)
-    - `.dsd()`: gets [dsd object] (#obj.dsd) [>>](#.dsd)
-    - `.dsdNames()`: dataflow names for which dsd has been fetched. [>>](#.dsdnames)
-    - `.dimensions()`: dimensions for a certain dataflow. [>>](#.dimensions)
-    - `.codelistDict()`: dictionary object with codes, and their description, that can be used/found for certain field. [>>](#.codelistdict)
+    - `.dsdQ()`: gets [data structure definition object] (#obj.dsd) for a certain dataflow. [>>](#.dsdQ)
 * Methods concerning tables [>>] (#tbl)
-    - `.initTable()`: (re)initialises table in database to hold data. [>>](#.inittable)
-    - `.tbl()`: gets [tbl object](#obj.tbl). [>>](#.tbl)
-    - `.tblNames()`: dataflow names for which tbl has been initialised. [>>](#.tblnames)
-    - `.varDims()`: variable dimensions for a certain table. [>>](#.vardims)
-    - `.fixDims()`: fixed dimensions for a certain table. [>>](#.fixdims)
-    - `.fixDimFilter()`: fixed dimensions, and their values, for a certain table. [>>](#.fixdimfilter)
+    - `.tblQinit()`: (re)initialises [table object](#obj.tbl) in database to hold data [>>](#.tblQinit)
 * Methods concerning fetching data [>>] (#fetch)
-    - `.fetchData()`: fetches certain data. [>>](#.fetchdata)
-    - `.getRst()`: gets data (record set) from local database. [>>](#.getrst)
-    - `.fetchRst()`: gets data (record set) from local database after fetching any data that might be missing. [>>](#.fetchrst)
+    - `.dataQ()`: fetches certain data. [>>](#.dataQ)
+    - `.rstQ()`: gets data (record set) from local database after fetching any data that might be missing. [>>](#.rstQ)
+    - `.rst()`: gets data (record set) from local database. [>>](#.rst)
 * eurostatDb's internal objects [>>](#obj)
     - df object [>>](#obj.df)
     - dsd object [>>](#obj.dsd)
@@ -150,73 +139,6 @@ Arguments:
 Return: recordset with data described by fieldFilter. Recordset is array of objects with `{field: value}` scheme. 
 
 NB: `.rst()` is a synchronous function. If some of the desired data is available from API, but not fetched yet, `.rst()` does not wait to retrieve those data. If this behaviour is unwanted, use [`.rstQ()`](#.rstQ) instead.
-
-
-
-
-
-
-
-**********************
-
-##<a name=".dsd"></a> `.dsd(name)`
-
-Arguments: dataflow name.
-
-Return: clone of fetched [dsd object](#obj.dsd).
-
-##<a name=".dsdnames"></a> `.dsdNames()`
-
-Arguments: none.
-
-Return: Array of dataflow names for which dsd has been fetched.
-
-##<a name=".dimensions"></a> `.dimensions(name)`
-
-Arguments: dataflow name.
-
-Return: clone of array of dimensions for a certain dataflow.
-
-##<a name=".codelistdict"></a> `.codelistDict([name [, field]])`
-              
-Dictionary object with codes, and their description, that can be used/found for certain field.
-
-Arguments: 
-* (optional) dataflow name. If omitted: for all dataflows.
-* (optional) name of field (or dimension) of which the list of possible codes is wanted. If omitted: for all fieldnames.
-
-Return: 
-* if both specified:       object with {code: description}, for each code in the codelist
-* if fieldname omitted:    object with {fieldname: {code: description}}, for each fieldname in the codelists-array.
-* if dataflowname omitted: object with {dataflowname: {fieldname: {code: description}}}, for each dsd that has been fetched.
-
-##<a name=".tblnames"></a> `.tblNames()`
-
-Arguments: none.
-
-Return: Array of dataflow names for which tbl has been initialised.
-
-##<a name=".vardims"></a> `.varDims(name)`
-
-Arguments: dataflow name.
-
-Return: clone of array of variable dimensions for a certain table. These are used in fetching data from a dataflow to store in the table (see [`.fetchData()`](#.fetchdata)).
-
-##<a name=".fixdims"></a> `.fixDims(name)`
-
-Arguments: dataflow name.
-
-Return: clone of array of fixed dimensions for a certain table. These are the dimensions for which a value was passed when initialising the table (see [`.initTable()`](#.inittable)).
-
-##<a name=".fixdimfilter"></a> `.fixDimFilter(name)`
-
-Arguments: dataflow name.
-
-Return: clone of [fixDimFilter object](#obj.fixDimFilter), describing which dimensions are fixed to which values. Basic scheme: {dimension: value}. This is the object that was passed when initialising the table (see [`.initTable()`](#.inittable)).
-
-***************
-
-
 
 
 
