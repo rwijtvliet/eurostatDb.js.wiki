@@ -27,7 +27,7 @@ A more elaborate sample can be found [[here|Elaborate example (v1)]] (v0 [[here|
 
 ## Reference
 
-A description of all methods can be found in the library [[reference|Library reference]].
+A description of all methods can be found in the library [[reference|Library reference (v1)]].
 
 
 ## Dependencies
