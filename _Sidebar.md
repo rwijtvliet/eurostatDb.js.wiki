@@ -1,7 +1,7 @@
 * [[Home|Home]]
 * v1 (current):
     - [[Short example|Example (v1)]]
-    - [[Reference|Library reference (v1)]
+    - [[Reference|Library reference (v1)]]
 * v0 (deprecated):
     - [[Short example|Example (v0)]]
     - [[Elaborate example|Elaborate example (v0)]]
